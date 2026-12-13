@@ -1043,5 +1043,10 @@ def build_app() -> Application:
 
 if __name__ == "__main__":
     application = build_app()
-    # run polling (this also runs the event loop; health server started in post_init)
+    # Python 3.14 removed implicit event-loop creation in get_event_loop().
+    # Create + install a loop before PTB's run_polling() touches it.
+    try:
+        asyncio.get_event_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
     application.run_polling(drop_pending_updates=True)
