@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: denial-glory-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DATA_DIR
+        value: /data
+      - key: BOT_NAME
+        value: Denial Glory Bot
