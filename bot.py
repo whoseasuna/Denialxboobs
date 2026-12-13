@@ -34,7 +34,7 @@ log = logging.getLogger("denial-glory-bot")
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 ADMIN_IDS = {int(x.strip()) for x in os.environ.get("ADMIN_IDS", "").replace(";", ",").split(",") if x.strip().isdigit()}
-DATA_DIR = os.environ.get("DATA_DIR", core.DATA_DIR)
+DATA_DIR = os.environ.get("DATA_DIR") or getattr(core, "DATA_DIR", os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(DATA_DIR, exist_ok=True)
 USERS_DB_FILE = os.path.join(DATA_DIR, "bot_users.json")
 
